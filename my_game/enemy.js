@@ -30,9 +30,9 @@ function spawnEnemies(dt) {
     if (enemies.length < MAX_ENEMIES) {
       // 左の端か右の端か、くじで決める
       if (Math.random() < 0.5) {
-        enemies.push(createEnemy(0, 100));                    // 左の端から、右へ
+        enemies.push(createEnemy(0, 100,1));                    // 左の端から、右へ
       } else {
-        enemies.push(createEnemy(canvas.width - 32, -100));   // 右の端から、左へ
+        enemies.push(createEnemy(canvas.width - 32, -100,1));   // 右の端から、左へ
       }
     }
     spawnTimer = 0;
@@ -69,6 +69,7 @@ function collideWithEnemies(prevBottom) {
   for (const enemy of enemies) {
     if (aabb(player, enemy) && prevBottom <= enemy.y && player.vy > 0) {
         stompEnemy(enemy);
+        player.y = enemy.y - player.h;
         player.vy = -JUMP_SPEED / 2;    // 踏んだら、少し跳ねる
         score = score + 1;              // 点数を足す（★ main.js の score を書き換える）
       }else if (aabb(player, enemy) && player.hitTimer <= 0) {
