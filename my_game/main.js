@@ -7,7 +7,8 @@ let score = 0;             // 点数
 function resetGame() {
   resetPlayer();
   resetEnemies();
-  resetBars();               // ９-５
+  resetBars();          // ９-５
+  resetShield();        // ９－A
   score = 0;
 }
  
@@ -48,6 +49,7 @@ function update(dt) {
   updateEnemies(dt);
   collideWithEnemies(prevBottom);
   updateBars(dt);           // ９-５
+  updateShield(dt);         // 9-A
   collideWithBars();        // ９-５
   if (player.hp <= 0) {
     gameState = "gameover";
@@ -87,6 +89,7 @@ function draw() {
 
   drawEnemies();
   drawBars();               // ９-５
+  drawShield();         // 9-A
   drawPlayer();
   drawCannon();             // ９-６
   drawHud();
